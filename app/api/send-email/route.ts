@@ -26,16 +26,25 @@ async function limit(keys:string[],limits:number[]){
 // Production credentials are injected by Vercel at deployment time.
 // The archive is private and never queried by the public contact form.
 async function archiveContact(name:string,email:string,message:string,resendId:string){
- const url=process.env.SUPABASE_URL
- const key=process.env.SUPABASE_SECRET_KEY
- if(!url&&!key)return
+ const url=process.env.SUPABASE_URL?.trim()
+ const key=process.env.SUPABASE_SECRET_KEY?.trim()
+ if(!url||!key){console.warn("Supabase archive: missing server environment variables",{hasUrl:!!url,hasKey:!!key});return}
  try{
-  if(!url||!key||!key.startsWith("sb_secret_"))throw Error("Invalid Supabase configuration")
+  const legacy=key.startsWith("eyJ")
+  if(!key.startsWith("sb_secret_")&&!legacy){console.error("Supabase archive: expected a secret or legacy service-role key");return}
   const endpoint=new URL("/rest/v1/contact_messages",url)
-  if(endpoint.protocol!=="https:"||!endpoint.hostname.endsWith(".supabase.co"))throw Error("Invalid Supabase endpoint")
-  const res=await fetch(endpoint,{method:"POST",headers:{apikey:key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({name,email,message,resend_id:resendId}),cache:"no-store",signal:AbortSignal.timeout(5000)})
-  if(!res.ok)throw Error("Supabase HTTP "+res.status)
- }catch{console.error("Contact delivered but Supabase archive failed")}
+  if(endpoint.protocol!=="https:"||!endpoint.hostname.endsWith(".supabase.co")){console.error("Supabase archive: invalid project URL");return}
+  const headers:Record<string,string>={apikey:key,"Content-Type":"application/json",Prefer:"return=minimal"}
+  if(legacy)headers.Authorization="Bearer "+key
+  const res=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({name,email,message,resend_id:resendId}),cache:"no-store",signal:AbortSignal.timeout(5000)})
+  if(!res.ok){
+   const error=await res.json().catch(()=>null)
+   const code=typeof error?.code==="string"&&/^[A-Z0-9_]{1,20}$/.test(error.code)?error.code:"unknown"
+   console.error("Supabase archive: insert rejected",{status:res.status,code})
+   return
+  }
+  console.info("Supabase archive: insert successful")
+ }catch{console.error("Supabase archive: connection or configuration failure")}
 }
 
 export async function POST(req:Request){
