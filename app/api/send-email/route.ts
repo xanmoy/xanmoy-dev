@@ -21,6 +21,21 @@ async function limit(keys:string[],limits:number[]){
  if(!res.ok||data.error||![0,1].includes(data.result))throw Error("Rate limiter unavailable")
  return data.result===1
 }
+
+// Archive successful deliveries without making email delivery depend on database uptime.
+async function archiveContact(name:string,email:string,message:string,resendId:string){
+ const url=process.env.SUPABASE_URL
+ const key=process.env.SUPABASE_SECRET_KEY
+ if(!url&&!key)return
+ try{
+  if(!url||!key||!key.startsWith("sb_secret_"))throw Error("Invalid Supabase configuration")
+  const endpoint=new URL("/rest/v1/contact_messages",url)
+  if(endpoint.protocol!=="https:"||!endpoint.hostname.endsWith(".supabase.co"))throw Error("Invalid Supabase endpoint")
+  const res=await fetch(endpoint,{method:"POST",headers:{apikey:key,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({name,email,message,resend_id:resendId}),cache:"no-store",signal:AbortSignal.timeout(5000)})
+  if(!res.ok)throw Error("Supabase HTTP "+res.status)
+ }catch{console.error("Contact delivered but Supabase archive failed")}
+}
+
 export async function POST(req:Request){
  try{
   if(!origins.has(req.headers.get("origin")||""))return reply(403,"Request origin not allowed.")
@@ -49,6 +64,7 @@ export async function POST(req:Request){
   try{const mx=await resolveMx(domain);if(!mx.some(r=>r.exchange&&r.exchange!=="."))return reply(400,"Email domain cannot receive mail.")}catch(e:any){return reply(e?.code==="ENOTFOUND"||e?.code==="ENODATA"?400:503,"Email domain could not be verified. Please check your address.")}
   const result=await new Resend(process.env.RESEND_API_KEY).emails.send({from:"JARVIS Assistant <onboarding@resend.dev>",to:["xanmoy.tsx@gmail.com"],subject:"New portfolio message",replyTo:email,text:"Name: "+name.trim()+"\nEmail (unverified ownership): "+email+"\n\n"+message.trim()})
   if(result.error)return reply(502,"Delivery failed.")
+  if(result.data?.id)await archiveContact(name.trim(),email,message.trim(),result.data.id)
   return Response.json({success:true},{headers:{"Cache-Control":"no-store"}})
  }catch{return reply(503,"Contact form temporarily unavailable. Please use the direct contact links.")}
 }
