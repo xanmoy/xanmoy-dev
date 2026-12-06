@@ -1,5 +1,6 @@
 import type React from "react"
 import type { Metadata } from "next"
+import Script from "next/script"
 import { pageMetadata, defaultDescription, siteUrl, siteName, personId, jsonLd } from "@/lib/seo"
 import { Inter } from "next/font/google"
 import "./globals.css"
@@ -53,6 +54,7 @@ export default function RootLayout({
           </div>
 
         </ThemeProvider>
+        <Script src="https://scripts.simpleanalyticscdn.com/latest.js" strategy="afterInteractive" />
       </body>
     </html>
   )
