@@ -9,7 +9,7 @@
 The personal engineering portfolio of **Tanmoy Ganguly**, focused on data engineering, reliable data systems, software projects, academic research and technical writing.
 
 **Production:** https://www.xanmoy.dev  
-**Repository:** https://github.com/xanmoy/research-xanmoy
+**Repository:** https://github.com/xanmoy/xanmoy-dev
 
 This repository contains the portfolio application, not the underlying employer systems or the independent engineering projects showcased on the website.
 
@@ -389,7 +389,7 @@ Search indexing and social crawler cache refresh depend on external services; me
 - Network access for dependency and external asset loading.
 
 ```bash
-git clone https://github.com/xanmoy/research-xanmoy.git
+git clone https://github.com/xanmoy/xanmoy-dev.git
 cd research-xanmoy
 npm ci
 npm run dev
@@ -653,3 +653,14 @@ The package manifest marks this application private. No repository-level softwar
 ---
 
 Built with curiosity, with an emphasis on reliable systems, clear engineering decisions and continuous improvement.
+
+## Supabase private contact inbox
+
+Optional server-side PostgreSQL persistence for successful JARVIS contact emails. Existing Turnstile, Redis, MX validation and Resend delivery remain unchanged. If Supabase is absent or unavailable, email delivery still works; archive failures are logged without contact details. This is best-effort archival, not a guaranteed delivery queue.
+
+1. Create a project at https://supabase.com/dashboard.
+2. Run [the contact migration](supabase/migrations/202612070001_contact_messages.sql) in the SQL Editor.
+3. Set `SUPABASE_URL` to the project HTTPS URL and `SUPABASE_SECRET_KEY` to its new `sb_secret_...` key in Vercel's server-only environment variables. Never use a public prefix or commit the key.
+4. Redeploy and submit a legitimate test message on the production contact page. Verify the Resend email and the row in Table Editor → contact_messages.
+
+The table has RLS enabled and no public access grants; only the trusted server role can access it. The Resend ID is unique. Contact content is personal data: restrict dashboard access, define a retention period, and delete records no longer needed. No raw IP addresses or verification tokens are stored. A custom admin UI is not yet implemented.
