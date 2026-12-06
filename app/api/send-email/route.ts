@@ -23,6 +23,7 @@ async function limit(keys:string[],limits:number[]){
 }
 
 // Archive successful deliveries without making email delivery depend on database uptime.
+// Production credentials are injected by Vercel at deployment time.
 async function archiveContact(name:string,email:string,message:string,resendId:string){
  const url=process.env.SUPABASE_URL
  const key=process.env.SUPABASE_SECRET_KEY
