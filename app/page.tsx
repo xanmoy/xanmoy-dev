@@ -1,4 +1,3 @@
-import { DataPipelineArt } from "@/components/data-pipeline-art"
 import { pageMetadata } from "@/lib/seo"
 export const metadata = pageMetadata("Tanmoy Ganguly | Data Engineer", "Data engineering portfolio of Tanmoy Ganguly: reliable ETL pipelines, Python, SQL, ClickHouse, data integration, projects and technical writing.", "/")
 import { CorporateExperience, VolunteeringExperience } from "@/components/experience-list"
@@ -20,12 +19,12 @@ function ProjectVisual({kind}: {kind: string}) {
 }
 export default function Home() {
  return <main className="pf-home">
-   <section className="pf-hero pf-pipeline-hero"><div className="pf-hero-copy">
+   <section className="pf-hero"><div className="pf-hero-copy">
      <div className="pf-eyebrow"><span className="pf-dot"/> KOLKATA, INDIA <span className="pf-eyebrow-divider"/> DATA ENGINEERING</div>
      <h1>Hi, I’m Tanmoy.<br/><em>I build with data.</em></h1>
      <p>I’m a data engineering professional focused on reliable systems, scalable pipelines, and solving real-world problems. I enjoy making complex data feel a little simpler.</p>
      <div className="pf-hero-links"><Link className="pf-primary" href="/#projects">Explore my work <ArrowRight size={18}/></Link><Link className="pf-text-link" href="/about">More about me <ArrowUpRight size={16}/></Link></div>
-     </div><DataPipelineArt/>
+     </div>
    </section>
    <section id="projects" className="pf-section">
      <div className="pf-section-title"><div><span className="pf-kicker">THINGS I’VE BUILT</span><h2>Selected work.</h2></div><Link href="/projects" className="pf-text-link">All projects <ArrowUpRight size={16}/></Link></div>
