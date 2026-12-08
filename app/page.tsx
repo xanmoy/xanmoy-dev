@@ -25,6 +25,7 @@ export default function Home() {
      <p>I’m a data engineering professional focused on reliable systems, scalable pipelines, and solving real-world problems. I enjoy making complex data feel a little simpler.</p>
      <div className="pf-hero-links"><Link className="pf-primary" href="/#projects">Explore my work <ArrowRight size={18}/></Link><Link className="pf-text-link" href="/about">More about me <ArrowUpRight size={16}/></Link></div>
      </div>
+     <div className="pf-hero-decoration !rotate-0 !top-1/3 !rounded-xl !text-sm !shadow-none !opacity-70 max-[1100px]:!hidden dark:!bg-transparent dark:!border-[#34443a] light:!bg-[#e7eee5] light:!text-[#086052]" aria-hidden="true"><span>extract()</span><span>transform()</span><span>load()</span><span>✓ pipeline complete</span></div>
    </section>
    <section id="projects" className="pf-section">
      <div className="pf-section-title"><div><span className="pf-kicker">THINGS I’VE BUILT</span><h2>Selected work.</h2></div><Link href="/projects" className="pf-text-link">All projects <ArrowUpRight size={16}/></Link></div>
