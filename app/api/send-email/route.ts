@@ -72,7 +72,7 @@ export async function POST(req:Request){
   if(!verified.ok||check.success!==true||!hosts.has(check.hostname)||check.action!=="contact")return reply(403,"Human verification failed. Please try again.")
   const hash=(s:string)=>createHmac("sha256",process.env.CONTACT_RATE_SECRET!).update(s).digest("hex")
   const ip=req.headers.get("x-vercel-forwarded-for")?.split(",")[0]?.trim()||"unknown"
-  if(!await limit(["contact:v1:ip:"+hash(ip),"contact:v1:email:"+hash(email),"contact:v1:global"],[3,3600,2,86400,20,86400]))return reply(429,"Message limit reached. Please try later or contact me directly.")
+  if(!await limit(["contact:v2:ip:"+hash(ip),"contact:v2:email:"+hash(email),"contact:v2:global"],[15,3600,10,3600,60,86400]))return reply(429,"Too many messages in a short time. Please try again later or contact Tanmoy directly.")
   try{const mx=await resolveMx(domain);if(!mx.some(r=>r.exchange&&r.exchange!=="."))return reply(400,"Email domain cannot receive mail.")}catch(e:any){return reply(e?.code==="ENOTFOUND"||e?.code==="ENODATA"?400:503,"Email domain could not be verified. Please check your address.")}
   const result=await new Resend(process.env.RESEND_API_KEY).emails.send({from:"JARVIS Assistant <onboarding@resend.dev>",to:["xanmoy.tsx@gmail.com"],subject:"New portfolio message",replyTo:email,text:"Name: "+name.trim()+"\nEmail (unverified ownership): "+email+"\n\n"+message.trim()})
   if(result.error)return reply(502,"Delivery failed.")

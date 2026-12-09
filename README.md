@@ -303,9 +303,9 @@ The following controls are implemented in [app/api/send-email/route.ts](app/api/
 
 | Scope | Maximum accepted quota reservations | Expiry |
 | --- | --- | --- |
-| IP-derived identifier | 3 | 3,600 seconds |
-| Email-derived identifier | 2 | 86,400 seconds |
-| Global | 20 | 86,400 seconds |
+| IP-derived identifier | 15 | 3,600 seconds |
+| Email-derived identifier | 10 | 3,600 seconds |
+| Global | 60 | 86,400 seconds |
 
 These are fixed-duration windows starting at the first counted request for each key, **not sliding windows**. The Lua script first checks all counters, then increments each and sets expiration on first use. A rejected quota check does not partially increment counters. Quotas are reserved after successful challenge verification but before MX checks and email delivery; unsuccessful DNS/delivery attempts may therefore consume quota. Missing Vercel forwarded IP information shares an unknown-IP bucket.
 
