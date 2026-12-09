@@ -1,3 +1,4 @@
+import { media } from "@/lib/media"
 import type React from "react"
 import type { Metadata } from "next"
 import Script from "next/script"
@@ -38,7 +39,7 @@ export default function RootLayout({
             __html: jsonLd({
               "@context":"https://schema.org",
               "@graph":[
-                {"@type":"Person","@id":personId,name:siteName,url:siteUrl,alternateName:"xanmoy",jobTitle:"Data engineering professional",description:defaultDescription,sameAs:["https://github.com/xanmoy","https://www.linkedin.com/in/xanmoy","https://twitter.com/xanmoy"],alumniOf:{"@type":"CollegeOrUniversity",name:"Maulana Abul Kalam Azad University of Technology"},knowsAbout:["Data engineering","ETL","Python","SQL","Data integration","Data quality","ClickHouse","Analytical databases"],image:"https://res.cloudinary.com/ccxvo8lk/image/upload/v1796126130/IMG_20261201_161819_231.jpg"},
+                {"@type":"Person","@id":personId,name:siteName,url:siteUrl,alternateName:"xanmoy",jobTitle:"Data engineering professional",description:defaultDescription,sameAs:["https://github.com/xanmoy","https://www.linkedin.com/in/xanmoy","https://twitter.com/xanmoy"],alumniOf:{"@type":"CollegeOrUniversity",name:"Maulana Abul Kalam Azad University of Technology"},knowsAbout:["Data engineering","ETL","Python","SQL","Data integration","Data quality","ClickHouse","Analytical databases"],image:media.portrait},
                 {"@type":"WebSite","@id":siteUrl+"/#website",url:siteUrl,name:"xanmoy",alternateName:siteName,description:defaultDescription,publisher:{"@id":personId},inLanguage:"en"}
               ]
             })
