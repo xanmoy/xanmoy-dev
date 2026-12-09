@@ -1,11 +1,12 @@
+import { media } from "@/lib/media"
 import Link from "next/link"
 import { ArrowUpRight, Code2, Github } from "lucide-react"
 
 type Project = {id:number;title:string;authors:string;conference:string;year:string;abstract:string;link?:string;tags?:string[];image?:string;status?:string;detail?:string}
 const featured:Project[]=[
- {id:10,title:"DataBridge",authors:"Tanmoy Ganguly",conference:"DATA ENGINEERING",year:"2026",status:"In development",abstract:"An independent open-source data integration framework in early development. Designed around configuration-driven pipelines, reusable connectors, Arrow batches, transformations and explicit data quality gates.",image:"/projects/databridge.svg",link:"https://github.com/databridge-labs/docs",detail:"/projects/databridge",tags:["Python","Polars","Apache Arrow","YAML","Pydantic","Typer"]},
- {id:12,title:"MediNova AI",authors:"Tanmoy Ganguly",conference:"APPLIED AI / RAG",year:"2025",status:"Open source",abstract:"A document-grounded medical information prototype using Llama 2 7B, FAISS retrieval, Sentence Transformers and a Chainlit conversational interface.",image:"/projects/medinova-architecture.svg",link:"https://github.com/xanmoy/medinova",detail:"/projects/medinova-ai",tags:["Python","LangChain","FAISS","Llama 2","Chainlit"]},
- {id:11,title:"Enterprise Data Extraction Portal",authors:"Tanmoy Ganguly",conference:"DATA ENGINEERING / PROFESSIONAL",year:"2026",status:"Internal project",abstract:"An internal platform for on-demand bulk analytical data exports with tenant and date filters, validation and compressed file delivery. Source code and employer data are not public.",image:"/projects/portal.svg",tags:["ClickHouse","Python","FastAPI","Streamlit"]},
+ {id:10,title:"DataBridge",authors:"Tanmoy Ganguly",conference:"DATA ENGINEERING",year:"2026",status:"In development",abstract:"An independent open-source data integration framework in early development. Designed around configuration-driven pipelines, reusable connectors, Arrow batches, transformations and explicit data quality gates.",image:media.databridge,link:"https://github.com/databridge-labs/docs",detail:"/projects/databridge",tags:["Python","Polars","Apache Arrow","YAML","Pydantic","Typer"]},
+ {id:12,title:"MediNova AI",authors:"Tanmoy Ganguly",conference:"APPLIED AI / RAG",year:"2025",status:"Open source",abstract:"A document-grounded medical information prototype using Llama 2 7B, FAISS retrieval, Sentence Transformers and a Chainlit conversational interface.",image:media.medinova,link:"https://github.com/xanmoy/medinova",detail:"/projects/medinova-ai",tags:["Python","LangChain","FAISS","Llama 2","Chainlit"]},
+ {id:11,title:"Enterprise Data Extraction Portal",authors:"Tanmoy Ganguly",conference:"DATA ENGINEERING / PROFESSIONAL",year:"2026",status:"Internal project",abstract:"An internal platform for on-demand bulk analytical data exports with tenant and date filters, validation and compressed file delivery. Source code and employer data are not public.",image:media.portal,tags:["ClickHouse","Python","FastAPI","Streamlit"]},
 ]
 const archive:Project[]=[
     {
