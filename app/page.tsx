@@ -1,4 +1,3 @@
-import { getResumeUrl } from "@/lib/resume"
 import { pageMetadata } from "@/lib/seo"
 export const metadata = pageMetadata("Tanmoy Ganguly | Data Engineer", "Data engineering portfolio of Tanmoy Ganguly: reliable ETL pipelines, Python, SQL, ClickHouse, data integration, projects and technical writing.", "/")
 import { CorporateExperience, VolunteeringExperience } from "@/components/experience-list"
@@ -18,15 +17,12 @@ function ProjectVisual({kind}: {kind: string}) {
   if (kind === "research") return <div className="pf-art pf-art-lilac" aria-hidden="true"><div className="pf-window pf-paper"><BookOpen size={30}/><small>RESEARCH / 2025</small><strong>Personalization<br/> & decision support.</strong><div className="pf-paper-lines"><i/><i/><i/></div></div></div>
   return <div className="pf-art pf-art-blue" aria-hidden="true"><div className="pf-window"><div className="pf-window-bar"><i/><i/><i/><span>Retrieval pipeline</span></div><div className="pf-pipeline"><div><FileCode2/><small>Documents</small></div><ArrowRight/><div><Layers3/><small>Vectors</small></div><ArrowRight/><div><Database/><small>Retrieve</small></div></div><div className="pf-console"><span>✓</span> context retrieved</div></div></div>
 }
-export const revalidate = 3600
-export default async function Home() {
- const resume = await getResumeUrl()
+export default function Home() {
  return <main className="pf-home">
    <section className="pf-hero"><div className="pf-hero-copy">
      <div className="pf-eyebrow"><span className="pf-dot"/> KOLKATA, INDIA <span className="pf-eyebrow-divider"/> DATA ENGINEERING</div>
      <h1>Hi, I’m Tanmoy.<br/><em>I build with data.</em></h1>
      <p>I’m a data engineering professional focused on reliable systems, scalable pipelines, and solving real-world problems. I enjoy making complex data feel a little simpler.</p>
-     <div className="pf-hero-links"><Link className="pf-primary" href="/#projects">Explore my work <ArrowRight size={18}/></Link><div className="pf-hero-secondary"><a className="pf-resume-cta" href={resume} target="_blank" rel="noopener noreferrer">View CV <ArrowUpRight size={15}/></a><Link className="pf-text-link" href="/about">More about me <ArrowUpRight size={15}/></Link></div></div>
      </div>
      <div className="pf-hero-decoration !rotate-0 !top-1/3 !rounded-2xl !text-xs !shadow-none !p-4 !gap-3 max-[1200px]:!hidden !bg-muted/40 !text-foreground !border-border" aria-hidden="true">
        <div className="flex items-center justify-between gap-6 border-b border-border pb-2 text-muted-foreground"><span className="flex items-center gap-1.5"><Terminal size={13}/> pipeline.py</span><span className="flex items-center gap-1.5"><i className="h-1.5 w-1.5 rounded-full bg-emerald-500"/> ETL</span></div>
