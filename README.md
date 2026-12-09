@@ -664,3 +664,22 @@ Optional server-side PostgreSQL persistence for successful JARVIS contact emails
 4. Redeploy and submit a legitimate test message on the production contact page. Verify the Resend email and the row in Table Editor → contact_messages.
 
 The table has RLS enabled and no public access grants; only the trusted server role can access it. The Resend ID is unique. Contact content is personal data: restrict dashboard access, define a retention period, and delete records no longer needed. No raw IP addresses or verification tokens are stored. A custom admin UI is not yet implemented.
+
+## Cloudinary media delivery
+
+Public portfolio media is configured in [lib/media.ts](lib/media.ts). The existing portrait is delivered by Cloudinary with automatic format/quality and a bounded width. Blog and project graphics retain bundled fallbacks until their Cloudinary URLs are configured. The About page shows a View CV (PDF) link only when a valid public Cloudinary delivery URL is present.
+
+Upload your approved public CV and media using the Cloudinary Media Library console; copy the HTTPS delivery URL (not an account-console URL). Configure the following optional Vercel environment variables as public configuration (not secrets), then redeploy:
+
+```env
+NEXT_PUBLIC_CLOUDINARY_RESUME_URL=
+NEXT_PUBLIC_CLOUDINARY_PORTRAIT_URL=
+NEXT_PUBLIC_CLOUDINARY_BLOG_ETL_URL=
+NEXT_PUBLIC_CLOUDINARY_BLOG_COVER_URL=
+NEXT_PUBLIC_CLOUDINARY_DATABRIDGE_URL=
+NEXT_PUBLIC_CLOUDINARY_MEDINOVA_URL=
+NEXT_PUBLIC_CLOUDINARY_PORTAL_URL=
+NEXT_PUBLIC_CLOUDINARY_NEARKART_URL=
+````
+
+URLs must use HTTPS on res.cloudinary.com and the public upload delivery path. For PDFs on a free account, enable PDF/ZIP delivery in the Cloudinary product environment Security settings; verify the URL in a signed-out browser. Use versioned delivery URLs when replacing assets to avoid stale caches. No upload endpoint, API secret, or SDK is needed for read-only delivery. Never place API secrets in NEXT_PUBLIC variables. Only upload media and a CV suitable for public access; keep private records in private storage. Local bundled assets and external organization logos are retained for now.
