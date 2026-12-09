@@ -20,7 +20,7 @@ function ProjectVisual({kind}: {kind: string}) {
 export default function Home() {
  return <main className="pf-home">
    <section className="pf-hero"><div className="pf-hero-copy">
-     <div className="pf-eyebrow"><span className="pf-dot"/> KOLKATA, INDIA <span className="pf-eyebrow-divider"/> DATA ENGINEERING</div>
+     <div className="pf-eyebrow"><span className="pf-dot"/> DATA ENGINEERING</div>
      <h1>Hi, I’m Tanmoy.<br/><em>I build with data.</em></h1>
      <p>I’m a data engineering professional focused on reliable systems, scalable pipelines, and solving real-world problems. I enjoy making complex data feel a little simpler.</p>
      </div>
