@@ -1,6 +1,7 @@
+import { getResumeUrl } from "@/lib/resume"
 import { media } from "@/lib/media"
 import { CloudinaryPortrait } from "@/components/cloudinary-portrait"
-import { getCloudinaryResume, getCloudinaryPortrait } from "@/lib/cloudinary-server"
+import { getCloudinaryPortrait } from "@/lib/cloudinary-server"
 import { pageMetadata } from "@/lib/seo"
 export const metadata = pageMetadata("About", "Learn about Tanmoy Ganguly’s data engineering experience, education, technical skills, certifications and community work in Kolkata.", "/about")
 import Link from "next/link"
@@ -21,7 +22,7 @@ const credentials = [
 ]
 export const revalidate = 3600
 export default async function AboutPage(){
- const [resume, portrait] = await Promise.all([getCloudinaryResume(), getCloudinaryPortrait()])
+ const [resume, portrait] = await Promise.all([getResumeUrl(), getCloudinaryPortrait()])
  return <main className="pf-home pf-about">
   <section className="pf-about-intro">
     <div className="pf-about-copy">
@@ -31,7 +32,7 @@ export default async function AboutPage(){
       <p>At CLIRNET, I develop Python and SQL workflows, reusable ETL and validation frameworks, and automated extraction services. Previously, at PwC Acceleration Center India, I worked on enterprise financial data transformation, reconciliation and audit analytics for PwC Canada engagement teams.</p>
       <p>I’m interested in data infrastructure, distributed processing, lakehouse architectures and AI-ready pipelines. Outside of work, I explore open-source projects and share what I learn.</p>
       <div className="pf-about-socials">
-        <a href={resume ?? media.resume ?? "https://res.cloudinary.com/ccxvo8lk/image/upload/v1796809651/TanmoyGangulyResume.pdf"} target="_blank" rel="noopener noreferrer"><FileDown size={19}/> View CV (PDF)</a>
+        <a className="pf-resume-cta" href={resume} target="_blank" rel="noopener noreferrer"><FileDown size={19}/> View CV</a>
         <a href="mailto:xanmoy.sh@gmail.com" aria-label="Email"><Mail size={19}/> Email</a>
         <a href="https://github.com/xanmoy" target="_blank" rel="noopener noreferrer"><Github size={19}/> GitHub</a>
         <a href="https://linkedin.com/in/xanmoy" target="_blank" rel="noopener noreferrer"><Linkedin size={19}/> LinkedIn</a>
