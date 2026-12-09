@@ -31,8 +31,8 @@ export default async function AboutPage(){
       <p>I’m Tanmoy, a data engineering professional based in Kolkata, India. I enjoy building reliable data systems and turning complex data into something useful.</p>
       <p>At CLIRNET, I develop Python and SQL workflows, reusable ETL and validation frameworks, and automated extraction services. Previously, at PwC Acceleration Center India, I worked on enterprise financial data transformation, reconciliation and audit analytics for PwC Canada engagement teams.</p>
       <p>I’m interested in data infrastructure, distributed processing, lakehouse architectures and AI-ready pipelines. Outside of work, I explore open-source projects and share what I learn.</p>
+      <div className="pf-about-resume"><a className="pf-resume-cta" href={resume} target="_blank" rel="noopener noreferrer"><FileDown size={16}/> View CV <span className="pf-resume-format">PDF</span></a></div>
       <div className="pf-about-socials">
-        <a className="pf-resume-cta" href={resume} target="_blank" rel="noopener noreferrer"><FileDown size={19}/> View CV</a>
         <a href="mailto:xanmoy.sh@gmail.com" aria-label="Email"><Mail size={19}/> Email</a>
         <a href="https://github.com/xanmoy" target="_blank" rel="noopener noreferrer"><Github size={19}/> GitHub</a>
         <a href="https://linkedin.com/in/xanmoy" target="_blank" rel="noopener noreferrer"><Linkedin size={19}/> LinkedIn</a>
