@@ -1,3 +1,4 @@
+import { media } from "@/lib/media"
 export type BlogPost = {
   id: string;
   slug: string;
@@ -41,7 +42,7 @@ export const blogPosts: BlogPost[] = [
     date: "LinkedIn article",
     readTime: "External article",
     author: { name: "Tanmoy Ganguly", avatar: "/placeholder.svg" },
-    coverImage: "/blog/etl-quality.svg",
+    coverImage: media.blogEtl,
     tags: ["Data Engineering", "ETL", "Data Quality"],
     externalUrl: "https://www.linkedin.com/pulse/five-data-quality-checks-i-add-every-etl-job-tanmoy-ganguly-ab6bf",
     content: [{ type: "paragraph", content: "Read the original article on LinkedIn." }],
@@ -58,7 +59,7 @@ export const blogPosts: BlogPost[] = [
       name: "Mr. Tanmoy Ganguly",
       avatar: "/placeholder.svg?height=100&width=100",
     },
-    coverImage: "/blog/blog-1.png",
+    coverImage: media.blogCover,
     tags: ["Machine Learning", "Edge Computing", "Optimization"],
     content: [
       {
