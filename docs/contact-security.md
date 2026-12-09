@@ -18,3 +18,7 @@ Server-side protections: same-origin request check, bounded JSON body, honeypot,
 A valid MX record and human verification do not prove mailbox ownership. The reply-to address is explicitly unverified. Exact mailbox ownership requires a separate verified identity flow. The blocklist is intentionally limited; not every disposable address can be recognized. MX-only validation can reject legitimate domains that accept mail via fallback A records. The IP header is intended for Vercel deployments; requests without it share a bucket.
 
 Test invalid origin, missing/expired token, replay, blocked domain, malformed email, quota exhaustion, missing configuration and valid submission before enabling production. Never paste server secrets into a public repository.
+
+## Supabase inbox
+
+Set `SUPABASE_URL` to the project URL and `SUPABASE_SECRET_KEY` to the server-only secret key (or legacy service-role key) from the same project. Never use a publishable or anonymous key. Apply the contact_messages migration in the project SQL editor. Redeploy Production after changing environment variables. The API reports archive success separately from email delivery. If email succeeds but database insertion fails, the visitor is told not to resend. Check Vercel runtime logs for `Supabase archive:` entries (HTTP status and sanitized database error code); verify the project URL, key, table schema and service_role grants. A successful email alone does not prove storage. RLS must remain enabled and public access revoked.

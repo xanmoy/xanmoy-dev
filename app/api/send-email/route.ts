@@ -22,29 +22,30 @@ async function limit(keys:string[],limits:number[]){
  return data.result===1
 }
 
-// Archive successful deliveries without making email delivery depend on database uptime.
+// Archive successful deliveries and explicitly report whether persistence succeeded.
 // Production credentials are injected by Vercel at deployment time.
 // The archive is private and never queried by the public contact form.
 async function archiveContact(name:string,email:string,message:string,resendId:string){
  const url=process.env.SUPABASE_URL?.trim()
  const key=process.env.SUPABASE_SECRET_KEY?.trim()
- if(!url||!key){console.warn("Supabase archive: missing server environment variables",{hasUrl:!!url,hasKey:!!key});return}
+ if(!url||!key){console.warn("Supabase archive: missing server environment variables",{hasUrl:!!url,hasKey:!!key});return false}
  try{
   const legacy=key.startsWith("eyJ")
-  if(!key.startsWith("sb_secret_")&&!legacy){console.error("Supabase archive: expected a secret or legacy service-role key");return}
+  if(!key.startsWith("sb_secret_")&&!legacy){console.error("Supabase archive: expected a secret or legacy service-role key");return false}
   const endpoint=new URL("/rest/v1/contact_messages",url)
-  if(endpoint.protocol!=="https:"||!endpoint.hostname.endsWith(".supabase.co")){console.error("Supabase archive: invalid project URL");return}
+  if(endpoint.protocol!=="https:"||!endpoint.hostname.endsWith(".supabase.co")){console.error("Supabase archive: invalid project URL");return false}
   const headers:Record<string,string>={apikey:key,"Content-Type":"application/json",Prefer:"return=minimal"}
-  if(legacy)headers.Authorization="Bearer "+key
+  headers.Authorization="Bearer "+key
   const res=await fetch(endpoint,{method:"POST",headers,body:JSON.stringify({name,email,message,resend_id:resendId}),cache:"no-store",signal:AbortSignal.timeout(5000)})
   if(!res.ok){
    const error=await res.json().catch(()=>null)
    const code=typeof error?.code==="string"&&/^[A-Z0-9_]{1,20}$/.test(error.code)?error.code:"unknown"
    console.error("Supabase archive: insert rejected",{status:res.status,code})
-   return
+   return false
   }
   console.info("Supabase archive: insert successful")
- }catch{console.error("Supabase archive: connection or configuration failure")}
+  return true
+ }catch{console.error("Supabase archive: connection or configuration failure");return false}
 }
 
 export async function POST(req:Request){
@@ -75,7 +76,7 @@ export async function POST(req:Request){
   try{const mx=await resolveMx(domain);if(!mx.some(r=>r.exchange&&r.exchange!=="."))return reply(400,"Email domain cannot receive mail.")}catch(e:any){return reply(e?.code==="ENOTFOUND"||e?.code==="ENODATA"?400:503,"Email domain could not be verified. Please check your address.")}
   const result=await new Resend(process.env.RESEND_API_KEY).emails.send({from:"JARVIS Assistant <onboarding@resend.dev>",to:["xanmoy.tsx@gmail.com"],subject:"New portfolio message",replyTo:email,text:"Name: "+name.trim()+"\nEmail (unverified ownership): "+email+"\n\n"+message.trim()})
   if(result.error)return reply(502,"Delivery failed.")
-  if(result.data?.id)await archiveContact(name.trim(),email,message.trim(),result.data.id)
-  return Response.json({success:true},{headers:{"Cache-Control":"no-store"}})
+  const archived=result.data?.id?await archiveContact(name.trim(),email,message.trim(),result.data.id):false
+  return Response.json({success:true,archived},{headers:{"Cache-Control":"no-store"}})
  }catch{return reply(503,"Contact form temporarily unavailable. Please use the direct contact links.")}
 }

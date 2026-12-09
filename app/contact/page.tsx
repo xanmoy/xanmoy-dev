@@ -6,7 +6,7 @@ import type { FormEvent } from "react"
 import { ArrowUpRight, ArrowRight, Check, Github, Linkedin, Mail, ShieldCheck, Sparkles, Loader2, RotateCcw, MapPin, Send, CheckCircle2 } from "lucide-react"
 
 const empty = { name: "", email: "" }
-const topics = ["Job opportunity", "Project collaboration", "Technical discussion", "Just saying hi"]
+const topics = ["Recruit Tanmoy", "Project collaboration", "Technical discussion", "Just saying hi"]
 type Step = "topic" | "name" | "email" | "message" | "complete"
 type Message = { role: "assistant" | "visitor"; text: string }
 const greeting: Message = { role: "assistant", text: "Hey! I’m JARVIS, Tanmoy’s personal contact assistant. What brings you here today?" }
@@ -16,7 +16,7 @@ const links = [
   { label: "GitHub", detail: "Explore my repositories", href: "https://github.com/xanmoy", Icon: Github },
 ]
 const responses: Record<string,string> = {
-  "Job opportunity": "Great! I’ll help you get in touch about the opportunity. What should I call you?",
+  "Recruit Tanmoy": "Hiring for a role? Great! I’ll connect you with Tanmoy. What’s your name?",
   "Project collaboration": "Love a good collaboration. First, what’s your name?",
   "Technical discussion": "Always up for a conversation about technology. What’s your name?",
   "Just saying hi": "Glad you stopped by! What should I call you?",
@@ -62,7 +62,7 @@ export default function ContactPage() {
     if(step==="email"){
       if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)){setError("Please enter a valid email address.");return}
       setData(d=>({...d,email:value}))
-      exchange(value,"Perfect. Tell me what you’d like to discuss. Complete the human verification below, and I’ll pass your message along.")
+      exchange(value,topic==="Recruit Tanmoy"?"Thanks! Tell me about your company, the role and how Tanmoy can follow up. Complete the human verification below.":"Perfect. Tell me what you’d like to discuss. Complete the human verification below, and I’ll pass your message along.")
       setStep("message");return
     }
     if(!token||value.length>messageLimit)return
@@ -72,7 +72,7 @@ export default function ContactPage() {
       const response=await fetch("/api/send-email",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...data,message,token,website})})
       const result=await response.json()
       if(!response.ok||result.success!==true)throw new Error(result.error||"Unable to send your message.")
-      exchange(value,"Message sent! Thanks for reaching out. Your note has been submitted to Tanmoy.")
+      exchange(value,result.archived===false?"Your message was emailed to Tanmoy, but the inbox archive is temporarily unavailable. No need to resend.":"Message sent! Thanks for reaching out. Your note has been submitted to Tanmoy.")
       setStep("complete");setToken("");setData(empty)
     }catch(e){setError(e instanceof Error?e.message:"Unable to send your message. Please try again.");setToken("");setAttempt(a=>a+1)}
     finally{busy.current=false;setSending(false)}
