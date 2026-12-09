@@ -1,3 +1,4 @@
+import { media } from "@/lib/media"
 export type ResearchProject = {
     id: string
     slug: string
@@ -56,7 +57,7 @@ export const researchProjects: ResearchProject[] = [
         slug: "nearkart",
         title: "AI-Powered Personalization and Decision Support in E-Commerce: The NearKart Platform",
         description: "Published academic research on AI-powered shopping, product data aggregation, ETL and personalized recommendations.",
-        image: "/projects/nearkart.svg",
+        image: media.nearkart,
         tags: ["Data Engineering", "Python", "Machine Learning", "PostgreSQL", "MongoDB", "Selenium", "Docker", "Kubernetes"],
         content: [
           {
