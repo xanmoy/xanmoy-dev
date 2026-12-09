@@ -1,4 +1,5 @@
 import { media } from "@/lib/media"
+import { getCloudinaryResume } from "@/lib/cloudinary-server"
 import { pageMetadata } from "@/lib/seo"
 export const metadata = pageMetadata("About", "Learn about Tanmoy Ganguly’s data engineering experience, education, technical skills, certifications and community work in Kolkata.", "/about")
 import Link from "next/link"
@@ -17,7 +18,9 @@ const credentials = [
   ["Databricks Fundamentals Accreditation","Databricks"],
   ["AWS Databricks Platform Architect","Databricks"],
 ]
-export default function AboutPage(){
+export const revalidate = 3600
+export default async function AboutPage(){
+ const resume = media.resume ?? await getCloudinaryResume()
  return <main className="pf-home pf-about">
   <section className="pf-about-intro">
     <div className="pf-about-copy">
@@ -27,7 +30,7 @@ export default function AboutPage(){
       <p>At CLIRNET, I develop Python and SQL workflows, reusable ETL and validation frameworks, and automated extraction services. Previously, at PwC Acceleration Center India, I worked on enterprise financial data transformation, reconciliation and audit analytics for PwC Canada engagement teams.</p>
       <p>I’m interested in data infrastructure, distributed processing, lakehouse architectures and AI-ready pipelines. Outside of work, I explore open-source projects and share what I learn.</p>
       <div className="pf-about-socials">
-        {media.resume && <a href={media.resume} target="_blank" rel="noopener noreferrer"><FileDown size={19}/> View CV (PDF)</a>}
+        {resume && <a href={resume} target="_blank" rel="noopener noreferrer"><FileDown size={19}/> View CV (PDF)</a>}
         <a href="mailto:xanmoy.sh@gmail.com" aria-label="Email"><Mail size={19}/> Email</a>
         <a href="https://github.com/xanmoy" target="_blank" rel="noopener noreferrer"><Github size={19}/> GitHub</a>
         <a href="https://linkedin.com/in/xanmoy" target="_blank" rel="noopener noreferrer"><Linkedin size={19}/> LinkedIn</a>
