@@ -585,3 +585,17 @@ body { background: #101714; color: #e8eee7; }
 .pf-resume-format{font-size:10px;font-weight:500;letter-spacing:.05em;opacity:.65;text-decoration:none}
 .pf-about-resume+.pf-about-socials{margin-top:20px;align-items:center;gap:12px 18px}
 @media(max-width:600px){.pf-hero-links{align-items:flex-start;flex-direction:column;gap:16px}.pf-hero-secondary{gap:20px}.pf-about-resume+.pf-about-socials{gap:12px 16px}.pf-about-socials a{font-size:13px;gap:5px}.pf-about-socials a svg{width:16px;height:16px}}
+
+
+/* Case-study workflow timeline: shared by technical project pages. */
+.pf-databridge-body .pf-workflow{list-style:none;counter-reset:pf-stage;display:grid;gap:0;margin:22px 0 30px;padding:0}
+.pf-databridge-body .pf-workflow>li{counter-increment:pf-stage;position:relative;min-width:0;padding:4px 0 24px 62px;color:#aab9ad;font-size:15px;line-height:1.7}
+.pf-databridge-body .pf-workflow>li::before{content:counter(pf-stage,decimal-leading-zero);position:absolute;left:0;top:0;width:40px;height:40px;display:grid;place-items:center;border:1px solid #456450;border-radius:12px;background:#20372b;color:#b8e0bd;font:600 13px/1 monospace}
+.pf-databridge-body .pf-workflow>li:not(:last-child)::after{content:"";position:absolute;left:19px;top:46px;bottom:6px;width:1px;background:#344b3c}
+.pf-databridge-body .pf-workflow>li>strong{display:block;margin:0 0 5px;color:#eef2eb;font-size:17px;font-weight:650;line-height:1.4}
+.pf-databridge-body .pf-workflow>li:last-child{padding-bottom:0}
+.light .pf-databridge-body .pf-workflow>li{color:#4b665e}
+.light .pf-databridge-body .pf-workflow>li::before{background:#e3efe7;border-color:#b4cbbd;color:#215e43}
+.light .pf-databridge-body .pf-workflow>li:not(:last-child)::after{background:#c5d6cb}
+.light .pf-databridge-body .pf-workflow>li>strong{color:#203b32}
+@media(max-width:540px){.pf-databridge-body .pf-workflow>li{padding-left:48px;padding-bottom:20px;font-size:14px}.pf-databridge-body .pf-workflow>li::before{width:32px;height:32px;border-radius:9px;font-size:12px}.pf-databridge-body .pf-workflow>li:not(:last-child)::after{left:15px;top:38px}.pf-databridge-body .pf-workflow>li>strong{font-size:16px}}

@@ -15,15 +15,15 @@ export default function CaseStudy(){return <main className="pf-home pf-subpage">
   <h2>Engineering problem</h2><p>Registrations and attendance events have different data grains. A registered participant may never attend, join once, or reconnect multiple times. Joining raw events directly to registrations creates duplicate reporting rows and misleading totals. This pipeline aggregates events before enrichment, preserves non-attendees, and verifies the resulting report independently.</p>
   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6">{[["Batch ETL","Deterministic processing"],["Registration grain","One row per entity"],["21 controls","Independent reconciliation"]].map(([title, detail]) => <div key={title} className="rounded-xl border border-border p-4"><strong>{title}</strong><p className="text-sm text-muted-foreground">{detail}</p></div>)}</div>
   <h2>System architecture &amp; processing lifecycle</h2><p>Local, on-demand execution processes one session partition at a time, using two CSV exports and producing an XLSX workbook. No database or distributed infrastructure is required.</p>
-  <ol>
-    <li><strong>Resolve inputs.</strong> Select the matching source pair using a session partition supplied through the command line. Confirm both exports refer to the same session.</li>
-    <li><strong>Extract and validate.</strong> Parse UTF-8 CSV, including optional BOM; enforce required fields, row widths, key constraints, valid durations and timestamps.</li>
-    <li><strong>Aggregate events.</strong> Group attendance by normalized string identifier; calculate event counts, summed durations and temporal boundaries; detect overlapping intervals.</li>
-    <li><strong>Enrich registrations.</strong> Left join aggregated events to registrations, retaining their original order and values, including participants with no attendance.</li>
-    <li><strong>Serialize.</strong> Write a temporary Excel workbook with detailed and summary worksheets.</li>
-    <li><strong>Embedded quality gate.</strong> Reopen and reconcile the temporary workbook against source records; abort on failure.</li>
-    <li><strong>Publish output.</strong> Replace only the selected partition’s report after embedded checks pass.</li>
-    <li><strong>Independent reconciliation.</strong> Recompute expected results from the original inputs and compare them against the final workbook before release.</li>
+  <ol className="pf-workflow" role="list">
+    <li><strong>Resolve inputs</strong> Select the matching source pair using a session partition supplied through the command line. Confirm both exports refer to the same session.</li>
+    <li><strong>Extract and validate</strong> Parse UTF-8 CSV, including optional BOM; enforce required fields, row widths, key constraints, valid durations and timestamps.</li>
+    <li><strong>Aggregate events</strong> Group attendance by normalized string identifier; calculate event counts, summed durations and temporal boundaries; detect overlapping intervals.</li>
+    <li><strong>Enrich registrations</strong> Left join aggregated events to registrations, retaining their original order and values, including participants with no attendance.</li>
+    <li><strong>Serialize</strong> Write a temporary Excel workbook with detailed and summary worksheets.</li>
+    <li><strong>Embedded quality gate</strong> Reopen and reconcile the temporary workbook against source records; abort on failure.</li>
+    <li><strong>Publish output</strong> Replace only the selected partition’s report after embedded checks pass.</li>
+    <li><strong>Independent reconciliation</strong> Recompute expected results from the original inputs and compare them against the final workbook before release.</li>
   </ol>
   <h2>Logical data model</h2>
   <TechnicalTable headers={["Dataset","Grain","Key / relationship"]} rows={[

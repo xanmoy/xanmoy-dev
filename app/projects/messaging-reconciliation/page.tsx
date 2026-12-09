@@ -14,14 +14,14 @@ export default function CaseStudy(){return <main className="pf-home pf-subpage">
 <div className="pf-databridge-body"><div className="pf-cover"><img src="/projects/messaging-reconciliation.svg" alt="Conceptual pipeline: ingest, normalize, reconcile and report" width={1200} height={720}/></div>
 <h2>Engineering problem</h2><p>Messaging exports arrive as separate CSV datasets with heterogeneous schemas. Combining them for reporting requires consistent filtering, lossless schema alignment, traceable record counts and accurate decimal arithmetic. The pipeline automates these steps without silently dropping duplicate or unsuccessful events.</p>
 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6">{[["Batch ETL","Multiple source exports"],["Independent QA","Cell-level reconciliation"],["Exact arithmetic","Decimal-based aggregation"]].map(([t,d])=><div key={t} className="rounded-xl border border-border p-4"><strong>{t}</strong><p className="text-sm text-muted-foreground">{d}</p></div>)}</div>
-<h2>Architecture &amp; processing lifecycle</h2><ol>
-<li><strong>Source discovery:</strong> Discover CSV files in separate source categories and verify required inputs.</li>
-<li><strong>Extraction:</strong> Read values as strings to preserve identifiers and formatting.</li>
-<li><strong>Selection:</strong> Apply a case-insensitive sender-prefix criterion, trimming whitespace for matching only.</li>
-<li><strong>Consolidation:</strong> Combine each source category separately while preserving its original schema, record order and duplicates.</li>
-<li><strong>Schema harmonization:</strong> Align equivalent fields, populate unavailable fields with empty values and append standardized records into a common schema.</li>
-<li><strong>Independent reconciliation:</strong> Reconstruct expected datasets directly from source exports and verify output integrity.</li>
-<li><strong>Reporting:</strong> Generate deduction-frequency and amount summaries only after the validation gate passes.</li></ol>
+<h2>Architecture &amp; processing lifecycle</h2><ol className="pf-workflow" role="list">
+<li><strong>Source discovery</strong> Discover CSV files in separate source categories and verify required inputs.</li>
+<li><strong>Extraction</strong> Read values as strings to preserve identifiers and formatting.</li>
+<li><strong>Selection</strong> Apply a case-insensitive sender-prefix criterion, trimming whitespace for matching only.</li>
+<li><strong>Consolidation</strong> Combine each source category separately while preserving its original schema, record order and duplicates.</li>
+<li><strong>Schema harmonization</strong> Align equivalent fields, populate unavailable fields with empty values and append standardized records into a common schema.</li>
+<li><strong>Independent reconciliation</strong> Reconstruct expected datasets directly from source exports and verify output integrity.</li>
+<li><strong>Reporting</strong> Generate deduction-frequency and amount summaries only after the validation gate passes.</li></ol>
 <h2>Technology stack</h2><TechnicalTable headers={["Layer","Technology","Responsibility"]} rows={[
 ["Processing","Python","Pipeline logic and execution"],["Transformation","Pandas","CSV ingestion, filtering, schema alignment and aggregation"],["Arithmetic","Decimal","Exact decimal deduction calculations"],["File management","pathlib","Source discovery and path handling"],["Data exchange","CSV","Source, intermediate and final datasets"],["Environment","venv","Dependency isolation"],["Orchestration","PowerShell","Sequential execution and nonzero-exit handling"],["Quality assurance","Python","Independent cell-level reconciliation"]
 ]}/>

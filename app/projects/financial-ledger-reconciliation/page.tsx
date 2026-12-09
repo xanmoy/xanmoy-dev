@@ -14,15 +14,15 @@ export default function CaseStudy(){return <main className="pf-home pf-subpage">
 <div className="pf-databridge-body"><div className="pf-cover"><img src="/projects/financial-ledger-reconciliation.svg" alt="Conceptual workflow: financial sources, transformation, reconciliation and audit preparation" width={1200} height={720}/></div>
 <h2>Engineering problem</h2><p>Financial exports vary substantially across client engagements: different source schemas, account identifiers, layouts and accounting conventions make direct comparison unreliable. General Ledger (GL) transactions and Trial Balance (TB) balances also represent different grains. The work involved building engagement-specific ETL workflows from scratch, standardizing both datasets and resolving account-level discrepancies before downstream audit use.</p>
 <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6">{[["Custom ETL","Engagement-specific workflows"],["Account-level QA","GL versus TB movement"],["Audit analytics","Validated financial datasets"]].map(([t,d])=><div key={t} className="rounded-xl border border-border p-4"><strong>{t}</strong><p className="text-sm text-muted-foreground">{d}</p></div>)}</div>
-<h2>Architecture &amp; processing lifecycle</h2><ol>
-<li><strong>Source profiling:</strong> Examine CSV and Excel exports, worksheet layouts, financial periods, data types and account identifiers.</li>
-<li><strong>Workflow development:</strong> Build separate Alteryx transformation workflows tailored to the source structure of each engagement.</li>
-<li><strong>Cleaning and normalization:</strong> Resolve inconsistent headers, merged cells, subtotal rows, missing identifiers, date formats, nulls and debit/credit conventions.</li>
-<li><strong>Schema harmonization:</strong> Produce standardized ledger and balance datasets through field selection, type conversion, derived expressions, joins, unions and reshaping.</li>
-<li><strong>Field mapping:</strong> Manually map mandatory financial fields in a secured internal validation platform. Mapping requirements vary by engagement.</li>
-<li><strong>Account-level reconciliation:</strong> Aggregate ledger movements and compare against corresponding trial balance movements for the applicable reporting scope.</li>
-<li><strong>Exception investigation:</strong> Trace mismatches to source records and transformations, correct identified processing errors and escalate genuine or unresolved discrepancies to the audit team.</li>
-<li><strong>Delivery:</strong> Prepare reconciled datasets for downstream audit analytics, including journal entry testing and financial analysis.</li></ol>
+<h2>Architecture &amp; processing lifecycle</h2><ol className="pf-workflow" role="list">
+<li><strong>Source profiling</strong> Examine CSV and Excel exports, worksheet layouts, financial periods, data types and account identifiers.</li>
+<li><strong>Workflow development</strong> Build separate Alteryx transformation workflows tailored to the source structure of each engagement.</li>
+<li><strong>Cleaning and normalization</strong> Resolve inconsistent headers, merged cells, subtotal rows, missing identifiers, date formats, nulls and debit/credit conventions.</li>
+<li><strong>Schema harmonization</strong> Produce standardized ledger and balance datasets through field selection, type conversion, derived expressions, joins, unions and reshaping.</li>
+<li><strong>Field mapping</strong> Manually map mandatory financial fields in a secured internal validation platform. Mapping requirements vary by engagement.</li>
+<li><strong>Account-level reconciliation</strong> Aggregate ledger movements and compare against corresponding trial balance movements for the applicable reporting scope.</li>
+<li><strong>Exception investigation</strong> Trace mismatches to source records and transformations, correct identified processing errors and escalate genuine or unresolved discrepancies to the audit team.</li>
+<li><strong>Delivery</strong> Prepare reconciled datasets for downstream audit analytics, including journal entry testing and financial analysis.</li></ol>
 <h2>Logical data model</h2><TechnicalTable headers={["Dataset","Grain","Illustrative financial fields"]} rows={[
 ["General Ledger","Journal transaction line","Account identifier and description, journal reference, transaction amount, effective or posting date"],
 ["Trial Balance","Account balance within reporting scope","Account identifier and description, opening and closing balances"],
