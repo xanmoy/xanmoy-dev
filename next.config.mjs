@@ -24,7 +24,8 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
-    unoptimized: true,
+    unoptimized: false,
+    remotePatterns: [{ protocol: "https", hostname: "res.cloudinary.com", pathname: "/ccxvo8lk/image/upload/**" }],
   },
   experimental: {
     webpackBuildWorker: true,

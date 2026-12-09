@@ -667,7 +667,7 @@ The table has RLS enabled and no public access grants; only the trusted server r
 
 ## Cloudinary media delivery
 
-Public portfolio media is configured in [lib/media.ts](lib/media.ts). The existing portrait is delivered by Cloudinary with automatic format/quality and a bounded width. Blog and project graphics retain bundled fallbacks until their Cloudinary URLs are configured. The About page shows a View CV (PDF) link only when a valid public Cloudinary delivery URL is present.
+Public portfolio media is configured in [lib/media.ts](lib/media.ts). The existing portrait is delivered by Cloudinary with automatic format/quality and a bounded width. Blog and project graphics retain bundled fallbacks until their Cloudinary URLs are configured. The About page includes a View CV (PDF) link using the known public asset URL when lookup fails.
 
 Upload your approved public CV and media using the Cloudinary Media Library console; copy the HTTPS delivery URL (not an account-console URL). Configure the following optional Vercel environment variables as public configuration (not secrets), then redeploy:
 
@@ -686,4 +686,8 @@ URLs must use HTTPS on res.cloudinary.com and the public upload delivery path. F
 
 ### Server-side Cloudinary credentials
 
-Configure `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` in Vercel. Keep the key and secret private, without `NEXT_PUBLIC_`. The About page resolves the designated public PDF using Cloudinary's authenticated Admin REST API (no additional SDK dependency). Upload the approved CV as resource type image, delivery type upload, format PDF, public ID exactly `xanmoy-dev/documents/resume` (without the .pdf extension). A Media Library folder alone does not necessarily set the public ID. Overwrite the same public ID for future revisions; use versioned URLs returned by the API. The lookup is cached/revalidated hourly; an explicit `NEXT_PUBLIC_CLOUDINARY_RESUME_URL` overrides automatic lookup. If the asset is missing or the API is unavailable the About page still renders. No public upload or account-listing route exists. Verify PDF delivery in a signed-out browser before publishing.
+Configure `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, and `CLOUDINARY_API_SECRET` in Vercel. Keep the key and secret private, without `NEXT_PUBLIC_`. The About page resolves the designated public PDF using Cloudinary's authenticated Admin REST API (no additional SDK dependency). Upload the approved CV as resource type image, delivery type upload, format PDF, public ID exactly `TanmoyGangulyResume` (without the .pdf extension). A Media Library folder alone does not necessarily set the public ID. Overwrite the same public ID for future revisions; use versioned URLs returned by the API. The lookup is cached/revalidated hourly; an explicit `NEXT_PUBLIC_CLOUDINARY_RESUME_URL` is a fallback when automatic lookup fails. If the asset is missing or the API is unavailable the About page still renders. No public upload or account-listing route exists. Verify PDF delivery in a signed-out browser before publishing.
+
+### Next Cloudinary rendering
+
+The profile portrait uses the Next Cloudinary v6 client component with responsive sizes and automatic format/quality; the Next.js image optimizer is no longer globally disabled. Set `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=ccxvo8lk` as public configuration. Private credentials remain exclusively in the server API module. The CV is an original PDF, not an image transformation. Its confirmed public ID is `TanmoyGangulyResume` in the Media Library documents folder. If lookup fails, its known delivery URL is used. Cloudinary must permit PDF delivery; an HTTP 401 from its CDN cannot be fixed by the client SDK.
