@@ -1,7 +1,8 @@
+import { media } from "@/lib/media"
 import { pageMetadata } from "@/lib/seo"
 export const metadata = pageMetadata("About", "Learn about Tanmoy Ganguly’s data engineering experience, education, technical skills, certifications and community work in Kolkata.", "/about")
 import Link from "next/link"
-import { Github, Linkedin, Mail, Twitter } from "lucide-react"
+import { Github, Linkedin, Mail, Twitter, FileDown } from "lucide-react"
 import { CorporateExperience, VolunteeringExperience } from "@/components/experience-list"
 
 const skills = [
@@ -26,6 +27,7 @@ export default function AboutPage(){
       <p>At CLIRNET, I develop Python and SQL workflows, reusable ETL and validation frameworks, and automated extraction services. Previously, at PwC Acceleration Center India, I worked on enterprise financial data transformation, reconciliation and audit analytics for PwC Canada engagement teams.</p>
       <p>I’m interested in data infrastructure, distributed processing, lakehouse architectures and AI-ready pipelines. Outside of work, I explore open-source projects and share what I learn.</p>
       <div className="pf-about-socials">
+        {media.resume && <a href={media.resume} target="_blank" rel="noopener noreferrer"><FileDown size={19}/> View CV (PDF)</a>}
         <a href="mailto:xanmoy.sh@gmail.com" aria-label="Email"><Mail size={19}/> Email</a>
         <a href="https://github.com/xanmoy" target="_blank" rel="noopener noreferrer"><Github size={19}/> GitHub</a>
         <a href="https://linkedin.com/in/xanmoy" target="_blank" rel="noopener noreferrer"><Linkedin size={19}/> LinkedIn</a>
@@ -33,7 +35,7 @@ export default function AboutPage(){
       </div>
     </div>
     <figure className="pf-about-portrait">
-      <img src="https://res.cloudinary.com/ccxvo8lk/image/upload/v1796126130/IMG_20261201_161819_231.jpg" alt="Portrait of Tanmoy Ganguly" width={1536} height={1536} decoding="async"/>
+      <img src={media.portrait} alt="Portrait of Tanmoy Ganguly" width={1536} height={1536} decoding="async"/>
       <figcaption><strong>Tanmoy Ganguly</strong><span>Data engineering · Kolkata, India</span></figcaption>
     </figure>
   </section>
