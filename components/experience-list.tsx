@@ -2,7 +2,7 @@
 import { useState } from "react"
 const jobs = [
  {name:"CLIRNET", role:"MIS Executive · Data engineering & analytics", description:"ETL workflows, analytical data systems, validation and automated extraction services.", date:"2026 — Present", logo:"https://is1-ssl.mzstatic.com/image/thumb/Purple115/v4/e2/8d/19/e28d19af-029b-1af3-a9b2-9f31fe9baacb/AppIcon-1x_U007emarketing-0-7-0-85-220.png/512x512bb.png", fallback:"CLIRNET"},
- {name:"PwC Acceleration Center India", role:"Digital Assurance & Transparency Associate", description:"Financial data transformation, reconciliation and audit automation.", date:"Oct 2025 — Apr 2026", logo:"https://upload.wikimedia.org/wikipedia/commons/c/c3/PwC_Company_Logo.svg", fallback:"PwC"},
+ {name:"PwC Acceleration Center India", role:"Digital Assurance & Transparency Associate", description:"Financial data transformation, reconciliation and audit automation.", date:"2025 — 2026", logo:"https://upload.wikimedia.org/wikipedia/commons/c/c3/PwC_Company_Logo.svg", fallback:"PwC"},
 ]
 const volunteering = [
  {name:"Member", role:"International Association of Engineers (IAENG)", date:"Aug 2026 — Present", logo:"https://upload.wikimedia.org/wikipedia/commons/9/93/IAENG_logo.jpg", fallback:"IAENG"},
