@@ -1,3 +1,4 @@
+import { media } from "@/lib/media"
 import type { ResearchProject } from "@/lib/data/research-data"
 
 export const medinovaProject: ResearchProject = {
@@ -5,7 +6,7 @@ export const medinovaProject: ResearchProject = {
         slug: "medinova-ai",
         title: "MediNova AI – Llama 2 Medical Information Assistant",
         description: "A document-grounded question-answering prototype using Llama 2 7B, LangChain, FAISS, Sentence Transformers and Chainlit.",
-        image: "/projects/medinova-architecture.svg",
+        image: media.medinova,
         tags: ["Python", "RAG", "LangChain", "FAISS", "Llama 2", "Chainlit", "Hugging Face"],
         repository: "https://github.com/xanmoy/medinova",
         content: [
@@ -31,7 +32,7 @@ export const medinovaProject: ResearchProject = {
     },
     {
         "type": "image",
-        "content": "/projects/medinova-architecture.svg",
+        "content": media.medinova,
         "alt": "Two-stage MediNova retrieval-augmented generation architecture",
         "caption": "Architecture diagram based on ingest.py and model.py in the original repository."
     },
