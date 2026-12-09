@@ -1,5 +1,5 @@
 import { media } from "@/lib/media"
-import { getCloudinaryResume } from "@/lib/cloudinary-server"
+import { getCloudinaryResume, getCloudinaryPortrait } from "@/lib/cloudinary-server"
 import { pageMetadata } from "@/lib/seo"
 export const metadata = pageMetadata("About", "Learn about Tanmoy Ganguly’s data engineering experience, education, technical skills, certifications and community work in Kolkata.", "/about")
 import Link from "next/link"
@@ -20,7 +20,7 @@ const credentials = [
 ]
 export const revalidate = 3600
 export default async function AboutPage(){
- const resume = media.resume ?? await getCloudinaryResume()
+ const [resume, portrait] = await Promise.all([media.resume ?? getCloudinaryResume(), getCloudinaryPortrait()])
  return <main className="pf-home pf-about">
   <section className="pf-about-intro">
     <div className="pf-about-copy">
@@ -38,7 +38,7 @@ export default async function AboutPage(){
       </div>
     </div>
     <figure className="pf-about-portrait">
-      <img src={media.portrait} alt="Portrait of Tanmoy Ganguly" width={1536} height={1536} decoding="async"/>
+      <img src={portrait ?? media.portrait} alt="Portrait of Tanmoy Ganguly" width={1536} height={1536} decoding="async"/>
       <figcaption><strong>Tanmoy Ganguly</strong><span>Data engineering · Kolkata, India</span></figcaption>
     </figure>
   </section>
