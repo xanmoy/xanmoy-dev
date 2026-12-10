@@ -5,7 +5,7 @@ import { getCloudinaryPortrait } from "@/lib/cloudinary-server"
 import { pageMetadata } from "@/lib/seo"
 export const metadata = pageMetadata("About", "Learn about Tanmoy Ganguly’s data engineering experience, education, technical skills, certifications and community work in Kolkata.", "/about")
 import Link from "next/link"
-import { Github, Linkedin, Mail, Twitter, FileDown } from "lucide-react"
+import { Github, Linkedin, Mail, Twitter, FileDown, ArrowUpRight } from "lucide-react"
 import { CorporateExperience, VolunteeringExperience } from "@/components/experience-list"
 
 const skills = [
@@ -15,6 +15,7 @@ const skills = [
   {title:"Currently learning",items:["Apache Spark", "Apache Kafka", "Databricks", "Microsoft Fabric"]},
 ]
 const credentials = [
+  ["SQL (Advanced) Certificate","HackerRank","https://www.hackerrank.com/certificates/2daa4dc0f412"],
   ["Alteryx Designer Core Certification","Alteryx"],
   ["Becoming an SAP Data Architect","SAP"],
   ["Databricks Fundamentals Accreditation","Databricks"],
@@ -52,7 +53,7 @@ export default async function AboutPage(){
     <div className="pf-skill-grid">{skills.map(group=><div className="pf-skill-group" key={group.title}><h3>{group.title}</h3><div className="pf-skill-items">{group.items.map(item=><span key={item}>{item}</span>)}</div></div>)}</div>
   </section>
   <section className="pf-section"><div className="pf-section-title"><div><span className="pf-kicker">CONTINUOUS LEARNING</span><h2>Certifications.</h2></div></div>
-    <div className="pf-credential-list">{credentials.map(([name,issuer])=><div className="pf-credential" key={name}><h3>{name}</h3><span>{issuer}</span></div>)}</div>
+    <div className="pf-credential-list">{credentials.map(([name,issuer,url])=><div className="pf-credential" key={name}><h3>{url?<a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:underline underline-offset-4">{name}<ArrowUpRight size={15} aria-hidden="true"/></a>:name}</h3><span>{issuer}</span></div>)}</div>
   </section>
   <section className="pf-section"><div className="pf-section-title"><div><span className="pf-kicker">BEYOND THE WORKPLACE</span><h2>Volunteering &amp; community.</h2></div></div><VolunteeringExperience/></section>
   <section className="pf-contact"><span className="pf-kicker">LET’S CONNECT</span><h2>Always curious about what’s next.</h2><p>Have an interesting idea or want to talk about data engineering?</p><Link href="/contact" className="pf-primary">Say hi</Link></section>
