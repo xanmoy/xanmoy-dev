@@ -17,9 +17,9 @@ const skills = [
 const credentials = [
   ["SQL (Advanced) Certificate","HackerRank","https://www.hackerrank.com/certificates/2daa4dc0f412"],
   ["Alteryx Designer Core Certification","Alteryx"],
-  ["Becoming an SAP Data Architect","SAP"],
-  ["Databricks Fundamentals Accreditation","Databricks"],
-  ["AWS Databricks Platform Architect","Databricks"],
+  ["Becoming an SAP Data Architect","SAP","https://badger.learning.sap.com/verify/xahot-dityl-pipuf-syref-banok"],
+  ["Databricks Fundamentals Accreditation","Databricks","https://credentials.databricks.com/f75c1b86-e619-4873-a2d9-3cfcb4a1a003#acc.CQ24psP8"],
+  ["AWS Databricks Platform Architect","Databricks","https://credentials.databricks.com/889f6dbf-c5d3-40f4-b43b-15cf3f19d114#acc.ivS8IoKd"],
 ]
 export const revalidate = 3600
 export default async function AboutPage(){
